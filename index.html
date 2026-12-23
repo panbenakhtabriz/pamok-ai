@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="PAMOK AI — دستیار هوشمند برای گفت‌وگو، یادگیری، تولید محتوا و ساخت بازی و سایت">
+<meta property="og:title" content="PAMOK AI — دستیار هوشمند">
+<meta property="og:description" content="فضای هوشمند برای فکر کردن، یاد گرفتن و ساختن">
+<meta property="og:type" content="website">
+<title>PAMOK AI — دستیار هوشمند</title>
+<style>
+:root{--bg:#080b16;--side:#0b1020;--card:#111a2e;--line:#26324d;--text:#f4f7ff;--muted:#9aa8c5;--a:#8b5cf6;--b:#22d3ee}
+body.light{--bg:#f5f7ff;--side:#fff;--card:#f0f2fa;--line:#d8dee8;--text:#1c2333;--muted:#5a657d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -5%,#1e2a5a 0,transparent 40%),radial-gradient(ellipse at 0% 70%,#121a3a 0,transparent 35%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-columns:280px 1fr}
+button,textarea,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+aside{background:var(--side);border-left:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 4px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff;box-shadow:0 6px 20px #6b5cff44}.brand b{font-size:18px;letter-spacing:.5px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.new{border:0;border-radius:12px;padding:12px;background:linear-gradient(110deg,#7654e8,#3978df);font-weight:700;color:#fff;box-shadow:0 6px 18px #5b58d533}
+.navtitle{font-size:11px;color:#7180a1;padding:4px 8px 0}.navbtn{display:block;width:100%;text-align:right;padding:11px 12px;border-radius:10px;color:#c8d2e9;border:1px solid transparent}.navbtn.active,.navbtn:hover{background:var(--card);border-color:var(--line);color:white}
+#history{flex:1;overflow:auto;min-height:0}#history button{display:block;width:100%;text-align:right;padding:9px 12px;border-radius:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#history button:hover,#history .now{background:var(--card);color:var(--text)}
+.profile{margin-top:auto;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:11px;display:flex;align-items:center;gap:10px;cursor:pointer}.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e879f9,#6366f1);color:#fff;display:grid;place-items:center;font-weight:700}.profile small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.admin-badge{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:10px;padding:2px 6px;border-radius:6px;margin-right:4px}
+main{display:flex;flex-direction:column;min-width:0;min-height:0}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}header b{font-size:15px}.icon{width:40px;height:40px;border-radius:10px;font-size:18px}.icon:hover{background:var(--card)}#menu{visibility:hidden}
+#chat{flex:1;overflow:auto;padding:10px max(16px,calc((100% - 820px)/2))}
+.hero{text-align:center;padding:8vh 10px 20px}.orb{margin:0 auto 16px;width:68px;height:68px;border-radius:22px;background:linear-gradient(140deg,#8b5cf6,#22d3ee);display:grid;place-items:center;font-size:32px;color:#fff;box-shadow:0 10px 40px #6b5cff44}.hero h1{font-size:clamp(24px,4vw,36px);margin:0 0 10px}.gradient{background:linear-gradient(90deg,#c4b5fd,#67e8f9);color:transparent;background-clip:text}.hero p{color:var(--muted);font-size:14px;line-height:1.8;margin:0 auto;max-width:560px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;max-width:780px;margin:18px auto 20px}.mode{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 12px;text-align:right;transition:.2s}.mode:hover,.mode.selected{border-color:#8b75ff;transform:translateY(-2px);box-shadow:0 8px 24px #7258ed22}.mode .ico{font-size:20px}.mode b{display:block;margin:6px 0 3px;font-size:13px}.mode small{color:var(--muted);font-size:11px;line-height:1.6}
+.msg{display:flex;gap:10px;margin-bottom:18px;line-height:1.9;font-size:14.5px}.mini{flex:none;font-size:18px}.bubble{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}.user{flex-direction:row-reverse}.user .mini{display:none}.user .bubble{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 14px;max-width:85%}.bot .bubble{flex:1}.bot .mini{color:#a78bfa}
+.bubble img{display:block;max-width:100%;border-radius:12px;margin-bottom:6px}pre{direction:ltr;text-align:left;background:#05070e;color:#e6edff;padding:12px;border-radius:10px;overflow:auto;line-height:1.6;font-size:13px}code{font-family:monospace}.copy{display:block;color:var(--muted);font-size:12px;padding:4px 0;cursor:pointer}
+footer{padding:8px max(12px,calc((100% - 820px)/2)) max(10px,env(safe-area-inset-bottom))}
+.composer{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:10px}.bar{display:flex;align-items:center;gap:6px;margin-top:6px}.gap{flex:1}.round{flex:none;width:42px;height:42px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:18px}#modeSel{min-width:0;flex:0 1 auto;appearance:none;-webkit-appearance:none;border:0;background:var(--line);color:var(--text);border-radius:22px;height:42px;padding:0 12px;font-size:13px}.round.on{background:#ef4444;color:#fff}textarea{display:block;width:100%;resize:none;border:0;outline:0;background:none;font-size:16px;line-height:1.6;padding:8px 12px;height:42px;max-height:140px}#send{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#287fe5);color:#fff;font-size:18px}
+.hint{text-align:center;color:var(--muted);font-size:10px;margin:6px 0 0}
+#prev{position:relative;width:70px;margin:6px 4px}#prev[hidden]{display:none}#prev img{width:70px;height:70px;object-fit:cover;border-radius:10px;display:block}#prevX{position:absolute;top:-6px;left:-6px;width:22px;height:22px;border-radius:50%;background:var(--text);color:var(--bg);font-size:11px;padding:0}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;width:min(400px,92vw);line-height:1.8;font-size:14px;padding:20px}dialog::backdrop{background:#0009}
+.login-btn{width:100%;padding:12px;border-radius:12px;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;border:1px solid var(--line);background:var(--bg)}
+.login-btn.google{background:#fff;color:#333}.login-btn.apple{background:#000;color:#fff}
+input[type="password"],input[type="text"]{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin:6px 0;font-size:15px}
+#authErr{color:#e5484d;min-height:1.2em;font-size:13px;text-align:center}
+body.auth-open main, body.auth-open aside {visibility:hidden;pointer-events:none}
+body.auth-open #auth {visibility:visible}
+@media(max-width:780px){body{grid-template-columns:100%}aside{position:fixed;inset:0 0 0 auto;width:270px;z-index:3;transform:translateX(100%);transition:.2s;visibility:hidden}body.menu aside{transform:none;visibility:visible}body.menu #shade{display:block;position:fixed;inset:0;background:#0008;z-index:2}#menu{visibility:visible}.modes{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<aside>
+ <div class="brand"><div class="logo">✦</div><div><b>PAMOK AI</b><small>دستیار هوشمند</small></div></div>
+ <button class="new" id="newChat">＋ گفت‌وگوی جدید</button>
+ <div class="navtitle">فضای کاری</div>
+ <button class="navbtn active" data-mode="normal">💬 گفت‌وگوی عادی</button>
+ <button class="navbtn" data-mode="study">📚 دستیار درسی</button>
+ <button class="navbtn" data-mode="write">✍️ تولید محتوا</button>
+ <button class="navbtn" data-mode="build">🛠 ساخت بازی و سایت</button>
+ <button class="navbtn" data-mode="image">🖼 ساخت عکس</button>
+ <div class="navtitle">گفت‌وگوهای اخیر</div>
+ <div id="history"></div>
+ <div class="profile" id="profileBox"><div class="av" id="av">?</div><div><b id="uname">وارد شوید</b><small id="uplan">برای ذخیره گفت‌وگوها</small></div></div>
+ <button class="navbtn" id="plansBtn">✦ پلن‌ها</button>
+ <button class="navbtn" id="reportBtn">🐛 گزارش خطا / باگ</button>
+ <button class="navbtn" id="theme">☾ حالت تاریک / روشن</button>
+ <button class="navbtn" id="adminBtn" hidden>🛡 پنل ادمین</button>
+ <button class="navbtn" id="logout" hidden>⎋ خروج از حساب</button>
+</aside>
+<div id="shade"></div>
+<main>
+<header><button class="icon" id="menu" aria-label="منو">☰</button><b>PAMOK AI</b><button class="icon" id="newChatMobile" aria-label="گفت‌وگوی جدید">＋</button></header>
+<div id="chat">
+ <div class="hero" id="hero">
+  <div class="orb">✦</div>
+  <h1>سلام، به <span class="gradient">PAMOK AI</span> خوش اومدی</h1>
+  <p>یک فضای هوشمند برای فکر کردن، یاد گرفتن و ساختن. از یک سؤال ساده شروع کن یا حالت مورد نظرت رو انتخاب کن.</p>
+  <div class="modes">
+   <button class="mode selected" data-mode="normal"><span class="ico">💬</span><b>گفت‌وگوی عادی</b><small>پرسش، ایده و کمک روزمره</small></button>
+   <button class="mode" data-mode="study"><span class="ico">📚</span><b>دستیار درسی</b><small>توضیح مرحله‌به‌مرحله</small></button>
+   <button class="mode" data-mode="write"><span class="ico">✍️</span><b>تولید محتوا</b><small>نوشتن متن و مقاله</small></button>
+   <button class="mode" data-mode="build"><span class="ico">🛠</span><b>ساخت بازی و سایت</b><small>کد و ایده پروژه‌ها</small></button>
+   <button class="mode" data-mode="image"><span class="ico">🖼</span><b>ساخت عکس</b><small>توصیف برای تولید تصویر</small></button>
+  </div>
+ </div>
+</div>
+<footer>
+ <div class="composer">
+  <textarea id="prompt" rows="1" placeholder="به PAMOK پیام بده..."></textarea>
+  <div id="prev" hidden><img id="prevImg" alt="عکس"><button id="prevX" aria-label="حذف">✕</button></div>
+  <div class="bar">
+   <label class="round" aria-label="افزودن فایل">＋<input type="file" id="file" accept="image/*,.txt,.md" hidden></label>
+   <select id="modeSel" aria-label="حالت"><option value="normal">گفت‌وگو</option><option value="study">درسی</option><option value="write">تولید محتوا</option><option value="build">ساخت بازی و سایت</option><option value="image">ساخت عکس</option></select>
+   <span class="gap"></span>
+   <button class="round" id="mic" aria-label="صدا">🎙</button>
+   <button id="send" aria-label="ارسال">➤</button>
+  </div>
+ </div>
+</footer>
+</main>
+
+<dialog id="auth">
+ <div style="text-align:center">
+  <div class="orb" style="margin:0 auto 12px;width:56px;height:56px;font-size:28px">✦</div>
+  <h3 style="margin:0 0 8px" id="authTitle">ورود به PAMOK AI</h3>
+  <p style="color:var(--muted);font-size:13px;margin:0 0 16px" id="authDesc">با حساب گوگل یا اپل وارد شو</p>
+ </div>
+ <div id="normalAuth">
+  <input type="text" id="userName" placeholder="نام نمایشی‌ات (اختیاری)" style="margin-bottom:10px">
+  <button class="login-btn google" id="loginGoogle">ورود با گوگل (Gmail)</button>
+  <button class="login-btn apple" id="loginApple">ورود با اپل (آیفون)</button>
+  <button class="navbtn" id="showAdmin" style="margin-top:12px">ورود ادمین</button>
+ </div>
+ <div id="adminAuth" hidden>
+  <input type="text" id="adminName" placeholder="نام ادمین" value="admin">
+  <input type="password" id="adminPass" placeholder="رمز عبور">
+  <button class="login-btn" id="loginAdmin" style="background:linear-gradient(135deg,#8b5cf6,#287fe5);color:#fff">ورود به عنوان ادمین</button>
+  <button class="navbtn" id="backToNormal">بازگشت</button>
+ </div>
+ <p id="authErr"></p>
+</dialog>
+
+<dialog id="report">
+ <h3>گزارش خطا یا باگ</h3>
+ <p style="font-size:13px;color:var(--muted)">مشکل یا پیشنهادی که دیدی رو بنویس تا به ادمین برسه.</p>
+ <textarea id="reportText" rows="4" placeholder="توضیح خطا یا باگ..." style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin:8px 0;resize:vertical"></textarea>
+ <button class="login-btn" id="sendReport" style="background:linear-gradient(135deg,#ef4444,#f97316);color:#fff">ارسال گزارش</button>
+ <p id="reportMsg" style="font-size:13px;text-align:center"></p>
+ <form method="dialog"><button class="navbtn">بستن</button></form>
+</dialog>
+
+<dialog id="adminPanel">
+ <h3>پنل ادمین</h3>
+ <p>استفاده نامحدود فعال است.</p>
+ <div id="reportsList" style="max-height:220px;overflow:auto;margin:10px 0;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:8px"></div>
+ <label>تغییر رمز ادمین:</label>
+ <input type="password" id="newPass" placeholder="رمز جدید">
+ <button class="login-btn" id="changePass" style="background:#22c55e;color:#fff">ذخیره رمز جدید</button>
+ <p id="adminMsg" style="color:#22c55e;font-size:13px"></p>
+ <form method="dialog"><button class="navbtn">بستن</button></form>
+</dialog>
+
+<dialog id="plans">
+ <b>پلن‌های PAMOK AI</b>
+ <section><h3>FREE</h3><div>رایگان</div><p>• استفاده محدود<br>• امکانات پایه</p></section>
+ <section><h3>✦ PLUS</h3><div>۱۹۹٬۰۰۰ تومان / ماه</div><p>• سقف بالاتر</p></section>
+ <section><h3>PRO</h3><div>۳۹۹٬۰۰۰ تومان / ماه</div><p>• امکانات پیشرفته</p></section>
+ <section style="border:2px solid #f59e0b"><h3>ادمین</h3><div>نامحدود</div><p>• دسترسی کامل<br>• بدون محدودیت</p></section>
+ <form method="dialog"><button class="navbtn">بستن</button></form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const chat = $('chat'), box = $('prompt'), sendBtn = $('send'), hero = $('hero');
+let mode = 'normal', chats = [], cur = null, photo = null, user = null;
+let reports = [];
+let adminPass = localStorage.getItem('pamok-admin-pass') || '';
+const loadReports = () => { try { reports = JSON.parse(localStorage.getItem('pamok-reports')||'[]'); } catch(e){ reports=[]; } };
+const saveReports = () => { try { localStorage.setItem('pamok-reports', JSON.stringify(reports.slice(0,50))); } catch(e){} };
+loadReports();
+
+function showReports(){
+ const box = $('reportsList');
+ if(!box) return;
+ if(!reports.length){ box.innerHTML = '<p style="color:var(--muted)">هنوز گزارشی نیست.</p>'; return; }
+ box.innerHTML = reports.map((r,i)=>`<div style="border-bottom:1px solid var(--line);padding:6px 0"><b>${r.date}</b><br>${esc(r.text)}<br><small style="color:var(--muted)">${r.user||'مهمان'}</small></div>`).join('');
+}
+
+const saveChats = () => { try { localStorage.setItem('pamok-chats-'+(user?.id||'guest'), JSON.stringify(chats.slice(0,50))); } catch(e){} };
+const loadChats = () => { try { chats = JSON.parse(localStorage.getItem('pamok-chats-'+(user?.id||'guest'))) || []; } catch(e){} };
+
+const saveUser = () => { try { if(user) localStorage.setItem('pamok-user', JSON.stringify(user)); else localStorage.removeItem('pamok-user'); } catch(e){} };
+const loadUser = () => { try { user = JSON.parse(localStorage.getItem('pamok-user')); } catch(e){ user=null; } };
+
+const esc = t => t.replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>');
+const md = t => esc(t).split('```').map((p,i)=>i%2?'<pre><code>'+p.replace(/^[\w+-]*\n/,'')+'</code></pre>':p.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')).join('');
+
+function updateProfile(){
+ if(user){
+  $('uname').innerHTML = user.name + (user.admin ? ' <span class="admin-badge">ادمین</span>' : '');
+  $('av').textContent = user.name[0].toUpperCase();
+  $('uplan').textContent = user.admin ? 'استفاده نامحدود' : (user.provider==='google'?'ورود با گوگل':'ورود با اپل');
+  $('logout').hidden = false;
+  $('adminBtn').hidden = !user.admin;
+ } else {
+  $('uname').textContent = 'وارد شوید';
+  $('av').textContent = '?';
+  $('uplan').textContent = 'برای ذخیره گفت‌وگوها';
+  $('logout').hidden = true;
+  $('adminBtn').hidden = true;
+ }
+}
+
+function bubble(role, text){
+ const row = document.createElement('div');
+ row.className = 'msg ' + (role==='user'?'user':'bot');
+ row.innerHTML = '<span class="mini">'+(role==='user'?'👤':'✦')+'</span><div class="bubble"></div>';
+ const b = row.lastChild;
+ b.innerHTML = md(text);
+ chat.append(row);
+ chat.scrollTop = chat.scrollHeight;
+ return b;
+}
+
+function history(){
+ const h = $('history');
+ h.innerHTML = chats.length ? '' : '<p style="color:var(--muted);font-size:12px;padding:0 10px">هنوز گفت‌وگویی نداری.</p>';
+ chats.forEach(c => {
+  const b = document.createElement('button');
+  b.textContent = c.title;
+  if(c === cur) b.classList.add('now');
+  b.onclick = () => open_(c);
+  h.append(b);
+ });
+}
+
+function open_(c){
+ cur = c;
+ chat.innerHTML = '';
+ if(!c){
+  chat.append(hero);
+  hero.style.display = '';
+ } else {
+  hero.style.display = 'none';
+  c.messages.forEach(m => bubble(m.role, m.content));
+ }
+ history();
+ closeMenu();
+}
+
+function mockReply(val, m){
+ if(m==='study') return '📚 **حالت درسی**\n\nاین یک پاسخ نمایشی است. در نسخه واقعی، توضیح مرحله‌به‌مرحله و مفهومی می‌دهم.\n\nسؤال تو: ' + val;
+ if(m==='write') return '✍️ **تولید محتوا**\n\nمتن پیشنهادی:\n\n' + val + '\n\n(این نسخه نمایشی است و محتوای واقعی تولید نمی‌کند.)';
+ if(m==='build') return '🛠 **حالت ساخت**\n\nایده‌ای برای شروع:\n\n```html\n<!-- کد نمونه ساده -->\n<div>پروژه تو: ' + esc(val) + '</div>\n```\n\nدر نسخه واقعی می‌توانم کد کامل بازی یا سایت بسازم.';
+ if(m==='image') return '🖼 **ساخت عکس**\n\nتوصیف تو ثبت شد. در نسخه واقعی تصویر ساخته می‌شود.\n\n' + val;
+ return 'این نسخه‌ی **نمایشی** PAMOK AI است.\n\nسؤال تو: ' + val + '\n\nبرای اتصال به هوش مصنوعی واقعی باید سرور و مدل مناسب اضافه شود.';
+}
+
+async function send(){
+ const val = box.value.trim() || (photo ? 'این عکس را توضیح بده' : '');
+ if(!val) return;
+ if(!user){ showAuth(); return; }
+ if(!cur){
+  cur = {title: val.slice(0,32), messages:[]};
+  chats.unshift(cur);
+  chat.innerHTML = '';
+  hero.style.display = 'none';
+ }
+ cur.messages.push({role:'user', content:val});
+ const ub = bubble('user', val);
+ if(photo){ const im=new Image(); im.src=photo; im.alt='عکس'; ub.prepend(im); }
+ box.value = ''; grow(); setPhoto(null); history(); saveChats();
+
+ const b = bubble('assistant', '…');
+ sendBtn.textContent = '■';
+ setTimeout(() => {
+  const text = mockReply(val, mode);
+  b.innerHTML = md(text);
+  cur.messages.push({role:'assistant', content:text});
+  const cpy = document.createElement('button');
+  cpy.className = 'copy'; cpy.textContent = '⧉ کپی';
+  cpy.onclick = () => navigator.clipboard.writeText(text).then(()=>cpy.textContent='✓ کپی شد');
+  b.append(cpy);
+  sendBtn.textContent = '➤';
+  saveChats();
+ }, 600);
+}
+
+function chooseMode(m){
+ mode = m;
+ $('modeSel').value = m;
+ document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('selected', x.dataset.mode===m));
+ document.querySelectorAll('.navbtn[data-mode]').forEach(x => x.classList.toggle('active', x.dataset.mode===m));
+ box.placeholder = m==='study'?'سؤال درسی‌ات رو بنویس...':m==='build'?'چه بازی یا سایتی می‌خوای بسازی؟':m==='image'?'توصیف عکس رو بنویس...':'به PAMOK پیام بده...';
+}
+
+document.querySelectorAll('[data-mode]').forEach(x => x.onclick = () => chooseMode(x.dataset.mode));
+$('modeSel').onchange = e => chooseMode(e.target.value);
+sendBtn.onclick = send;
+box.onkeydown = e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); send(); } };
+$('newChat').onclick = $('newChatMobile').onclick = () => { open_(null); chooseMode('normal'); box.value=''; grow(); };
+function closeMenu(){ document.body.classList.remove('menu'); }
+$('menu').onclick = () => document.body.classList.toggle('menu');
+$('shade').onclick = closeMenu;
+
+function grow(){ box.style.height='auto'; box.style.height=Math.min(box.scrollHeight,140)+'px'; }
+box.addEventListener('input', grow);
+
+$('theme').onclick = () => {
+ const l = document.body.classList.toggle('light');
+ try{ localStorage.setItem('pamok-light', l?'1':''); }catch(e){}
+};
+try{ if(localStorage.getItem('pamok-light')) document.body.classList.add('light'); }catch(e){}
+
+function setPhoto(p){ photo=p; $('prev').hidden=!p; if(p) $('prevImg').src=p; else $('prevImg').removeAttribute('src'); }
+$('prevX').onclick = () => setPhoto(null);
+$('file').onchange = e => {
+ const f = e.target.files[0]; e.target.value='';
+ if(!f) return;
+ if(f.type.startsWith('image/')){
+  const url = URL.createObjectURL(f);
+  const im = new Image();
+  im.onload = () => {
+   const k = Math.min(1, 800/Math.max(im.width,im.height));
+   const c = document.createElement('canvas');
+   c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   URL.revokeObjectURL(url);
+   setPhoto(c.toDataURL('image/jpeg',0.8));
+  };
+  im.src = url;
+ } else {
+  f.text().then(t => { box.value += (box.value?'\n':'')+t; grow(); });
+ }
+};
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!SR) $('mic').hidden = true;
+else {
+ let rec = null;
+ $('mic').onclick = () => {
+  if(rec){ rec.stop(); return; }
+  rec = new SR(); rec.lang = 'fa-IR';
+  rec.onresult = e => { box.value += (box.value?' ':'')+e.results[0][0].transcript; grow(); };
+  rec.onerror = () => alert('تایپ صوتی در این مرورگر کار نکرد.');
+  rec.onend = () => { rec=null; $('mic').classList.remove('on'); };
+  $('mic').classList.add('on'); rec.start();
+ };
+}
+
+$('plansBtn').onclick = () => { closeMenu(); $('plans').showModal(); };
+$('profileBox').onclick = () => { if(!user) showAuth(); };
+
+function showAuth(){
+ $('authErr').textContent = '';
+ $('normalAuth').hidden = false;
+ $('adminAuth').hidden = true;
+ $('authTitle').textContent = 'ورود به PAMOK AI';
+ $('authDesc').textContent = 'با حساب گوگل یا اپل وارد شو';
+ $('auth').showModal();
+}
+
+function doLogin(provider, name, isAdmin=false){
+ user = { id: (isAdmin?'admin-':'')+provider+'-'+Date.now(), name: name || (isAdmin?'ادمین':'کاربر'), provider, admin: isAdmin, plan: isAdmin?'unlimited':'free' };
+ saveUser();
+ loadChats();
+ updateProfile();
+ $('auth').close();
+ history();
+ open_(null);
+}
+
+$('loginGoogle').onclick = () => {
+ const name = $('userName').value.trim() || 'کاربر گوگل';
+ doLogin('google', name);
+};
+$('loginApple').onclick = () => {
+ const name = $('userName').value.trim() || 'کاربر اپل';
+ doLogin('apple', name);
+};
+
+$('showAdmin').onclick = () => {
+ $('normalAuth').hidden = true;
+ $('adminAuth').hidden = false;
+ $('authTitle').textContent = 'ورود ادمین';
+ $('authDesc').textContent = 'رمز پیش‌فرض عوض شده است';
+ $('authErr').textContent = '';
+};
+$('backToNormal').onclick = () => showAuth();
+
+$('loginAdmin').onclick = () => {
+ const name = $('adminName').value.trim() || 'ادمین';
+ const pass = $('adminPass').value;
+ if(pass === adminPass){
+  doLogin('admin', name, true);
+ } else {
+  $('authErr').textContent = 'رمز اشتباه است.';
+ }
+};
+
+$('adminBtn').onclick = () => { closeMenu(); showReports(); $('adminPanel').showModal(); };
+$('changePass').onclick = () => {
+ const np = $('newPass').value.trim();
+ if(np.length < 4){ $('adminMsg').textContent = 'رمز باید حداقل ۴ کاراکتر باشد.'; $('adminMsg').style.color='#e5484d'; return; }
+ adminPass = np;
+ localStorage.setItem('pamok-admin-pass', np);
+ $('adminMsg').textContent = 'رمز با موفقیت تغییر کرد.';
+ $('adminMsg').style.color='#22c55e';
+ $('newPass').value = '';
+};
+
+$('logout').onclick = () => {
+ if(confirm('از حساب خارج می‌شی؟')){
+  user = null;
+  saveUser();
+  chats = [];
+  cur = null;
+  updateProfile();
+  open_(null);
+  showAuth();
+ }
+};
+
+$('auth').addEventListener('cancel', e => { if(!user) e.preventDefault(); });
+
+// Init
+loadUser();
+updateProfile();
+loadChats();
+history();
+chooseMode('normal');
+if(!user) setTimeout(showAuth, 400);
+</script>
+</body>
+</html>
